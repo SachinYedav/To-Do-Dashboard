@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Authorization | To-Do App</title>
+    <link rel="icon" href="images/favicon.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body>
+    <div class="container sign-up-mode" id="authContainer">
+      <div class="illustration">
+        <img src="images/signUp.png" alt="Sign Up" class="sign-up-img" />
+        <img src="images/signIn.png" alt="Sign In" class="sign-in-img" />
+      </div>
+
+      <div class="form-container">
+        <!-- Sign Up -->
+        <form class="sign-up-form" id="signupForm">
+          <h2>Create Account</h2>
+          <div class="input-group">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="firstName" placeholder="First Name" />
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="lastName" placeholder="Last Name" />
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-user-tag"></i>
+            <input type="text" id="username" placeholder="Username" />
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="email" placeholder="Email" />
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" placeholder="Password" />
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Confirm Password"
+            />
+          </div>
+
+          <div class="terms">
+            <input type="checkbox" id="terms" /><label for="terms"
+              >I agree to all terms</label
+            >
+          </div>
+          <button type="button" id="registerBtn">Register</button>
+          <p>Already have an account? <a id="toSignIn">Sign In</a></p>
+        </form>
+
+        <!-- Sign In -->
+        <form class="sign-in-form" id="signinForm">
+          <h2>Welcome Back</h2>
+          <div class="input-group">
+            <i class="fa-solid fa-envelope"></i>
+            <input
+              type="text"
+              id="loginIdentifier"
+              placeholder="Email or Username"
+            />
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="loginPassword" placeholder="Password" />
+          </div>
+          <button type="button" id="loginBtn">Login</button>
+          <!-- Inside sign-in form -->
+          <div class="social-login">
+            <button type="button" id="googleLogin">
+              <i class="fa-brands fa-google"></i> Login with Google
+            </button>
+            <button type="button" id="facebookLogin">
+              <i class="fa-brands fa-facebook"></i> Login with Facebook
+            </button>
+          </div>
+
+          <p>Don’t have an account? <a id="toSignUp">Sign Up</a></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Center Popup -->
+    <div id="popup" class="popup" aria-live="polite" role="status">
+      <div class="icon" id="popupIcon">
+        <i class="fa-solid fa-circle-info"></i>
+      </div>
+      <div class="text" id="popupText">Message</div>
+      <button class="close-x" id="popupClose">&times;</button>
+    </div>
+
+    <script src="js/auth.js"></script>
+  </body>
+</html>

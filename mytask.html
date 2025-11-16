@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Tasks</title>
+  </head>
+
+  <body>
+    <section class="mytask-container">
+      <!-- LEFT: TASK LIST -->
+      <div class="task-list">
+        <div class="section-header">
+          <h2>My Tasks</h2>
+        </div>
+
+        <div id="task-list" class="task-list-items"></div>
+        <p id="emptyState" class="empty-state">No tasks added yet.</p>
+      </div>
+
+      <!-- RIGHT: TASK DETAILS -->
+      <div class="task-detail" id="task-detail">
+        <p class="no-task">Select a task to see details</p>
+      </div>
+    </section>
+
+    <!-- EDIT TASK MODAL -->
+    <div class="modal" id="editTaskModal" aria-hidden="true">
+      <div class="modal-inner">
+        <header class="modal-header">
+          <h3>Edit Task</h3>
+          <a href="#" id="closeEditModal">Go Back</a>
+        </header>
+
+        <form id="editTaskForm">
+          <div class="form-group">
+            <label for="edit-title">Title</label>
+            <input type="text" id="edit-title" placeholder="Enter task title" />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-date">Date</label>
+            <input type="date" id="edit-date" />
+          </div>
+
+          <div class="priority-section">
+            <label>Priority</label>
+            <div class="priority-options">
+              <label
+                ><input
+                  type="radio"
+                  name="edit-priority"
+                  value="Extreme"
+                  checked
+                />
+                <span class="extreme">Extreme</span></label
+              >
+              <label
+                ><input type="radio" name="edit-priority" value="Moderate" />
+                <span class="moderate">Moderate</span></label
+              >
+              <label
+                ><input type="radio" name="edit-priority" value="Low" />
+                <span class="low">Low</span></label
+              >
+            </div>
+          </div>
+
+          <div class="form-group status-select">
+            <label for="edit-status">Status</label>
+            <select id="edit-status">
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="upload-section">
+            <div class="form-group description-box">
+              <label for="edit-description">Task Description</label>
+              <textarea
+                id="edit-description"
+                placeholder="Start writing here..."
+              ></textarea>
+            </div>
+
+            <div class="upload-box">
+              <p>Drag & Drop files here<br />or</p>
+              <label for="edit-upload" class="upload-label">Browse</label>
+              <input type="file" id="edit-upload" accept="image/*" />
+            </div>
+          </div>
+
+          <button type="button" class="done-btn" id="edit-save">Save</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div class="modal" id="deleteTaskModal" aria-hidden="true">
+      <div class="modal-inner">
+        <header class="modal-header">
+          <h3>Delete Task</h3>
+          <a href="#" id="closeDeleteModal">Go Back</a>
+        </header>
+        <p>Are you sure you want to delete this task?</p>
+        <div style="margin-top: 16px">
+          <button class="done-btn" id="confirmDeleteBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

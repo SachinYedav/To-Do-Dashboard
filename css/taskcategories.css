@@ -1,0 +1,248 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.header h2 {
+  font-size: 28px;
+  font-weight: 600;
+  padding-bottom: 5px;
+  background: linear-gradient(to right, #f24e1e 50%, transparent 50%) bottom
+    no-repeat;
+  background-size: 100% 3px;
+}
+
+.header a {
+  font-size: 16px;
+  color: #000;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.header a:hover {
+  color: #f24e1e;
+}
+
+/* ADD CATEGORY BUTTON */
+.categories-btn {
+  margin-bottom: 1.5rem;
+  padding: 8px 16px;
+  font-size: 16px;
+  background: #f24e1e;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.categories-btn:hover {
+  background: #d63f10;
+}
+
+/* CATEGORY CARD */
+.categories-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.card-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  padding-bottom: 5px;
+  background: linear-gradient(to right, #f24e1e 50%, transparent 50%) bottom
+    no-repeat;
+  background-size: 100% 3px;
+}
+
+.card-header button {
+  background: #f24e1e;
+  color: #fff;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card-header button:hover {
+  background: #d63f10;
+}
+
+/* TABLE */
+.categories-card table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  border: 2px solid #a1a3ab;
+  border-radius: 1rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+
+.categories-card th,
+.categories-card td {
+  padding: 12px 10px;
+  border: 1px solid #ddd;
+}
+
+.categories-card th {
+  background: #f5f5f5;
+  font-weight: 600;
+}
+
+.categories-card td button {
+  background: none;
+  border: none;
+  color: #f24e1e;
+  cursor: pointer;
+}
+
+.categories-card td button:hover {
+  color: #d63f10;
+}
+
+/* MODAL (COMMON STYLE) */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-inner {
+  background: #fff;
+  width: 400px;
+  max-width: 90%;
+  padding: 1.5rem;
+  border-radius: 10px;
+}
+
+/* MODAL HEADER */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.modal-header h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.modal-header button {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* FORM GROUP */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.form-group input {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* MODAL ACTION BUTTONS (COMMON) */
+.modal-actions,
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal-actions button,
+.modal-buttons button {
+  padding: 8px 14px;
+  border-radius: 5px;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* SAVE / CANCEL */
+#saveBtn {
+  background: #f24e1e;
+}
+#saveBtn:hover {
+  background: #d63f10;
+}
+
+#cancelBtn {
+  background: #888;
+}
+#cancelBtn:hover {
+  background: #666;
+}
+
+/* DELETE MODAL SAME STYLE AS EDIT MODAL */
+#confirmDeleteBtn {
+  background: #d32f2f;
+}
+#confirmDeleteBtn:hover {
+  background: #b71c1c;
+}
+
+#cancelDeleteBtn {
+  background: #888;
+}
+#cancelDeleteBtn:hover {
+  background: #666;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .categories-btn {
+    width: 100%;
+  }
+
+  .categories-card table {
+    font-size: 13px;
+  }
+
+  .modal-inner {
+    width: 95%;
+  }
+}

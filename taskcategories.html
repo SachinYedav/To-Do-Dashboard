@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Categories</title>
+
+  </head>
+  <body>
+    <section class="task-categories">
+      <header class="header">
+        <h2>Task Categories</h2>
+        <a href="index.html" class="go-back">Go Back</a>
+      </header>
+
+      <button class="categories-btn">Add Categories</button>
+
+      <!-- Task Status Card -->
+      <div class="categories-card" data-type="status">
+        <header class="card-header">
+          <h2>Task Status</h2>
+          <button class="add-item-btn">+ Add Task Status</button>
+        </header>
+        <table>
+          <thead>
+            <tr>
+              <th>SN</th>
+              <th>Task Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Completed</td>
+              <td>
+                <button class="edit-btn">
+                  <i class="fa-solid fa-pen-to-square"></i> Edit
+                </button>
+                <button class="delete-btn">
+                  <i class="fa-solid fa-trash"></i> Delete
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>In Progress</td>
+              <td>
+                <button class="edit-btn">
+                  <i class="fa-solid fa-pen-to-square"></i> Edit
+                </button>
+                <button class="delete-btn">
+                  <i class="fa-solid fa-trash"></i> Delete
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Not Started</td>
+              <td>
+                <button class="edit-btn">
+                  <i class="fa-solid fa-pen-to-square"></i> Edit
+                </button>
+                <button class="delete-btn">
+                  <i class="fa-solid fa-trash"></i> Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Task Priority Card -->
+      <div class="categories-card" data-type="priority">
+        <header class="card-header">
+          <h2>Task Priority</h2>
+          <button class="add-item-btn">+ Add Task Priority</button>
+        </header>
+        <table>
+          <thead>
+            <tr>
+              <th>SN</th>
+              <th>Task Priority</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Extreme</td>
+              <td>
+                <button class="edit-btn">
+                  <i class="fa-solid fa-pen-to-square"></i> Edit
+                </button>
+                <button class="delete-btn">
+                  <i class="fa-solid fa-trash"></i> Delete
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Moderate</td>
+              <td>
+                <button class="edit-btn">
+                  <i class="fa-solid fa-pen-to-square"></i> Edit
+                </button>
+                <button class="delete-btn">
+                  <i class="fa-solid fa-trash"></i> Delete
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Low</td>
+              <td>
+                <button class="edit-btn">
+                  <i class="fa-solid fa-pen-to-square"></i> Edit
+                </button>
+                <button class="delete-btn">
+                  <i class="fa-solid fa-trash"></i> Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div class="modal" id="deleteCategoryModal" aria-hidden="true">
+      <div class="modal-inner">
+        <h3>Delete Category</h3>
+        <p>Are you sure you want to delete this category?</p>
+        <div class="modal-buttons">
+          <button class="done-btn" id="confirmDeleteBtn">Delete</button>
+          <button class="cancel-btn" id="cancelDeleteBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD / EDIT CATEGORY MODAL -->
+    <div class="modal" id="categoryModal">
+      <div class="modal-inner">
+        <header class="modal-header">
+          <h3 id="modalTitle">Add Item</h3>
+          <button id="closeModal">✕</button>
+        </header>
+        <div class="form-group">
+          <label for="categoryName">Name</label>
+          <input type="text" id="categoryName" placeholder="Enter name..." />
+        </div>
+        <div class="modal-actions">
+          <button id="saveBtn">Save</button>
+          <button id="cancelBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

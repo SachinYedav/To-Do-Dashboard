@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do Dashboard</title>
+  </head>
+  <body>
+    <!-- HERO SECTION -->
+    <main class="hero-section">
+      <header class="hero-panel">
+        <h1><span id="hero-username"></span></h1>
+        <div class="team-avatars">
+          <img src="images/user1.png" alt="user" />
+          <img src="images/user2.png" alt="user" />
+          <img src="images/user3.png" alt="user" />
+          <img src="images/user4.png" alt="user" />
+          <img src="images/user5.png" alt="user" />
+          <button class="invite-btn">
+            <i class="fa-solid fa-user-plus"></i> Invite
+          </button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD GRID -->
+      <section class="dashboard-grid">
+        <!-- TODO SECTION -->
+        <div class="todo-section card">
+          <div class="section-header">
+            <h2>To-Do</h2>
+            <button class="add-task">
+              <i class="fa-solid fa-plus"></i> Add Task
+            </button>
+          </div>
+          <div id="todo-list"></div>
+
+          <!-- Task Completion Modal -->
+          <div class="modal" id="completeTaskModal">
+            <div class="modal-inner">
+              <header class="modal-header">
+                <h3>Complete Task?</h3>
+                <a href="#" id="closeCompleteModal">Cancel</a>
+              </header>
+              <p>Do you want to move this task to Completed Tasks section?</p>
+              <button type="button" class="done-btn" id="confirmCompleteTask">
+                Yes, Complete
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STATUS SECTION -->
+        <div class="status-section card">
+          <h2>Task Status</h2>
+
+          <div class="status-wrapper-new">
+            <div class="status-box">
+              <div class="circle">
+                <svg>
+                  <circle cx="45" cy="45" r="40"></circle>
+                  <circle id="circleCompleted" cx="45" cy="45" r="40"></circle>
+                </svg>
+                <div class="percent-text" id="completedPercentTxt">0%</div>
+              </div>
+              <p class="label completed-label">Completed</p>
+            </div>
+
+            <div class="status-box">
+              <div class="circle">
+                <svg>
+                  <circle cx="45" cy="45" r="40"></circle>
+                  <circle id="circleProgress" cx="45" cy="45" r="40"></circle>
+                </svg>
+                <div class="percent-text" id="progressPercentTxt">0%</div>
+              </div>
+              <p class="label progress-label">In Progress</p>
+            </div>
+
+            <div class="status-box">
+              <div class="circle">
+                <svg>
+                  <circle cx="45" cy="45" r="40"></circle>
+                  <circle id="circleNotStarted" cx="45" cy="45" r="40"></circle>
+                </svg>
+                <div class="percent-text" id="notStartedPercentTxt">0%</div>
+              </div>
+              <p class="label notstarted-label">Not Started</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPLETED SECTION -->
+        <div class="completed-section card">
+          <h2>Completed Tasks</h2>
+          <div id="completed-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ADD TASK MODAL -->
+    <section class="modal" id="addTaskModal" aria-hidden="true">
+      <div class="modal-inner">
+        <header class="modal-header">
+          <h3>Add New Task</h3>
+          <a href="#" id="closeModal">Go Back</a>
+        </header>
+
+        <div class="top-border-line"></div>
+
+        <form id="taskForm">
+          <div class="form-group">
+            <label for="modal-title">Title</label>
+            <input
+              type="text"
+              id="modal-title"
+              placeholder="Enter task title"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="modal-date">Date</label>
+            <div class="date-wrapper">
+              <input type="date" id="modal-date" />
+            </div>
+          </div>
+
+          <div class="priority-section">
+            <label>Priority</label>
+
+            <div class="priority-options">
+              <label>
+                <input type="radio" name="priority" value="Extreme" checked />
+                <span class="extreme-dot"></span> Extreme
+              </label>
+              <label>
+                <input type="radio" name="priority" value="Moderate" />
+                <span class="moderate-dot"></span> Moderate
+              </label>
+              <label>
+                <input type="radio" name="priority" value="Low" />
+                <span class="low-dot"></span> Low
+              </label>
+            </div>
+          </div>
+          <div class="form-group status-select">
+            <label for="modal-status">Status</label>
+            <select id="modal-status">
+              <option value="Not Started" selected>Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+
+          <div class="upload-section">
+            <!-- Left Side : Description -->
+            <div class="form-group description-box">
+              <label for="modal-description">Task Description</label>
+              <textarea
+                id="modal-description"
+                placeholder="Start writing here......"
+              ></textarea>
+            </div>
+
+            <!-- Right Side : Upload -->
+            <div class="upload-box">
+              <div class="upload-inner">
+                <img
+                  src="images/authbackground.png"
+                  alt="Upload icon"
+                  class="upload-icon"
+                />
+                <p class="drag-title">Drag&Drop files here</p>
+                <p class="or-text">or</p>
+                <label for="modal-upload" class="upload-label">Browse</label>
+                <input type="file" id="modal-upload" accept="image/*" />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="done-btn" id="modal-done">Done</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- INVITE MODAL -->
+    <section class="modal" id="inviteModal">
+      <div class="modal-inner">
+        <header class="modal-header">
+          <h3>Invite People</h3>
+          <a href="#" id="closeInvite">Go Back</a>
+        </header>
+        <p>Share this link to invite others to your dashboard:</p>
+        <input
+          type="text"
+          id="invite-link"
+          readonly
+          value="https://example.com/invite?team=123"
+        />
+        <div class="invite-buttons">
+          <button id="whatsapp">WhatsApp</button>
+          <button id="facebook">Facebook</button>
+          <button id="instagram">Instagram</button>
+          <button id="gmail">Gmail</button>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

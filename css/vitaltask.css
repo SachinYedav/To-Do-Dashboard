@@ -1,0 +1,280 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "poppies", sans-serif;
+}
+
+.vitaltask-container {
+  display: flex;
+  gap: 1.5rem;
+  box-sizing: border-box;
+  align-items: stretch;
+}
+
+/* LEFT: TASK LIST */
+.task-list {
+  flex: 0.4;
+  background: #fff;
+  padding: 1.25rem;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+  min-height: 60vh;
+  overflow-y: auto;
+}
+
+.section-header h2 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.25rem;
+  color: #222;
+}
+
+.task-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fbfbfb;
+  border: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+  background: #fff;
+}
+
+.task-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  background: #eee;
+}
+
+.task-info {
+  flex: 1;
+}
+
+.task-info h4 {
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+  color: #222;
+}
+
+.task-info p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.priority-badge {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.priority-extreme {
+  color: #ff5e5e;
+  background: rgba(255, 94, 94, 0.08);
+}
+
+/* RIGHT: DETAILS */
+.task-detail {
+  flex: 0.8;
+  background: #fff;
+  padding: 1.25rem;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+  min-height: 60vh;
+}
+
+.no-task {
+  color: #888;
+  font-style: italic;
+  margin-top: 2rem;
+}
+
+.detail-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.detail-card h2 {
+  margin: 8px 0;
+  font-size: 1.2rem;
+  color: #222;
+}
+
+.detail-card p {
+  color: #555;
+  line-height: 1.5;
+}
+
+.detail-buttons {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 10px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.edit-btn {
+  background: #1976d2;
+  color: #fff;
+}
+.delete-btn {
+  background: #d32f2f;
+  color: #fff;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.modal-inner {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  width: 420px;
+  min-width: 320px;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.modal-header h3 {
+  font-size: 20px;
+  color: #333;
+}
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+.form-group label {
+  display: block;
+  font-size: 14px;
+  color: #555;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.priority-section {
+  margin-bottom: 15px;
+}
+.priority-options label {
+  display: inline-block;
+  margin-right: 20px;
+}
+.priority-options input {
+  margin-right: 5px;
+}
+
+.upload-section {
+  display: flex;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  gap: 15px;
+}
+.upload-box {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  min-width: 140px;
+}
+.upload-box p {
+  color: #777;
+  font-size: 14px;
+}
+.upload-box label {
+  color: #f24e1e;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.done-btn {
+  background-color: #f24e1e;
+  color: #fff;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+}
+.done-btn:hover {
+  background-color: #e53935;
+}
+
+.empty-state {
+  color: #777;
+  text-align: center;
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .vitaltask-container {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  .task-list,
+  .task-detail {
+    width: 100%;
+  }
+}
+
+.task-card.selected {
+  border: 2px solid #007bff;
+  background-color: #f0f8ff;
+}

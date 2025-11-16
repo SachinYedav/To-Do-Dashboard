@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <title>To-Do Dashboard</title>
+
+    <!-- DESCRIPTION & AUTHOR -->
+    <meta
+      name="description"
+      content="A modern and clean To-Do Dashboard for managing daily tasks with calendar, notifications, categories, and responsive UI."
+    />
+    <meta name="author" content="Sachin Yadav" />
+
+    <!-- OPEN GRAPH (SOCIAL PREVIEW) -->
+    <meta property="og:title" content="To-Do Dashboard" />
+    <meta
+      property="og:description"
+      content="Manage your daily tasks with a clean, modern and responsive To-Do Dashboard."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://SachinYedav.github.io/To-Do-Dashboard/images/preview.png"
+    />
+    <meta
+      property="og:url"
+      content="https://SachinYedav.github.io/To-Do-Dashboard/"
+    />
+
+    <!-- TWITTER -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="To-Do Dashboard" />
+    <meta
+      name="twitter:description"
+      content="A clean and modern To-Do Dashboard to manage daily tasks."
+    />
+    <meta
+      name="twitter:image"
+      content="https://SachinYedav.github.io/To-Do-Dashboard/images/preview.png"
+    />
+
+    <!-- FAVICON -->
+    <link rel="icon" href="images/favicon.png" />
+
+    <!-- GOOGLE FONTS -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Material+Symbols+Rounded"
+      rel="stylesheet"
+    />
+
+    <!-- FONT AWESOME -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- ============ NAVBAR ============ -->
+    <header>
+      <nav>
+        <h1 class="nav-logo">Dash</h1>
+        <div class="hamburger">&#9776;</div>
+
+        <div class="search-bar">
+          <input type="text" placeholder="Search your task here..." />
+          <button id="search-bar-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+        <div class="notification-bar">
+          <div class="icon-btn">
+            <span class="material-symbols-rounded">notifications</span>
+          </div>
+          <div class="icon-btn">
+            <span class="material-symbols-rounded">calendar_month</span>
+          </div>
+        </div>
+        <div class="day-date">
+          <p class="day" id="dayText"></p>
+          <p class="date" id="dateText"></p>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ===== Notifications Section ===== -->
+    <section class="notifications">
+      <div class="notif-header">
+        <h3>Notifications</h3>
+        <button class="close-btn">✕</button>
+      </div>
+      <div class="notif-list" id="notifList">
+        <button class="remove-btn">Remove</button>
+      </div>
+    </section>
+
+    <!-- ===== Calendar Section ===== -->
+    <section class="calendar">
+      <div class="calendar-header">
+        <input type="text" id="selectedDate" readonly />
+        <div class="month-switch">
+          <button id="prevMonth">←</button>
+          <h4 id="monthYear"></h4>
+          <button id="nextMonth">→</button>
+        </div>
+      </div>
+      <div class="calendar-body">
+        <div class="weekdays">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span
+          ><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+        <div class="days" id="calendarDays"></div>
+      </div>
+    </section>
+
+    <!-- ============ MAIN DASHBOARD ============ -->
+    <main>
+      <aside class="sidebar">
+        <div class="profile-card">
+          <img src="images/profile.png" alt="Profile" class="profile-image" />
+          <h2 class="profile-name"></h2>
+          <p class="profile-email"></p>
+        </div>
+        <ul class="menu">
+          <li class="active"><i class="fa-solid fa-house"></i> Dashboard</li>
+          <li><i class="fa-solid fa-heart-pulse"></i> Vital Task</li>
+          <li><i class="fa-solid fa-list-check"></i> My Task</li>
+          <li><i class="fa-solid fa-layer-group"></i> Task Categories</li>
+          <li><i class="fa-solid fa-gear"></i> Settings</li>
+          <li><i class="fa-solid fa-circle-question"></i> Help</li>
+        </ul>
+        <div class="logout">
+          <button class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </div>
+      </aside>
+
+      <section class="page-area">
+        <h2>Welcome to Dashboard</h2>
+        <p>Select a section from sidebar to view its content.</p>
+      </section>
+    </main>
+
+    <!-- Popup -->
+    <div id="popup" class="popup" aria-live="polite" role="status">
+      <div class="icon" id="popupIcon">
+        <i class="fa-solid fa-circle-info"></i>
+      </div>
+      <div class="text" id="popupText">Message</div>
+      <button class="close-x" id="popupClose">&times;</button>
+    </div>
+
+    <!-- Confirm -->
+    <div id="confirmOverlay" class="confirm-overlay" aria-hidden="true">
+      <div class="confirm-box">
+        <p id="confirmText">Are you sure?</p>
+        <div class="confirm-actions">
+          <button class="btn-cancel" id="confirmNo">Cancel</button>
+          <button class="btn-yes" id="confirmYes">Yes</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <!-- Dynamic Page loader ------- -->
+    <script src="js/app.js"></script>
+  </body>
+</html>

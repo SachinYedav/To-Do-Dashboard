@@ -1,0 +1,242 @@
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ff6f61;
+  background-image: url("images/authbackground.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.container {
+  width: 900px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  overflow: hidden;
+  transition: 0.6s;
+}
+
+.illustration {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.illustration img {
+  width: 100%;
+  max-width: 350px;
+}
+
+.form-container {
+  flex: 1;
+  padding: 40px;
+  transition: 0.6s;
+}
+.form-container h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+  color: #333;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 15px;
+}
+.input-group i {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: #888;
+}
+input {
+  width: 100%;
+  padding: 10px 35px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+input:focus {
+  border-color: #ff6f61;
+}
+
+.terms {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+button {
+  width: 100%;
+  background: #ff6f61;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background: #e85b50;
+}
+
+p {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 10px;
+}
+a {
+  color: #ff6f61;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Toggle Sign Up / Sign In */
+.sign-up-mode .sign-up-form {
+  display: block;
+}
+.sign-up-mode .sign-in-form {
+  display: none;
+}
+.sign-in-mode .sign-in-form {
+  display: block;
+}
+.sign-in-mode .sign-up-form {
+  display: none;
+}
+.sign-up-mode .illustration img.sign-up-img {
+  display: block;
+}
+.sign-up-mode .illustration img.sign-in-img {
+  display: none;
+}
+.sign-in-mode .illustration img.sign-up-img {
+  display: none;
+}
+.sign-in-mode .illustration img.sign-in-img {
+  display: block;
+}
+
+/* Popup Styles */
+.popup {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  min-width: 280px;
+  max-width: 90%;
+  background: #fff;
+  color: #222;
+  padding: 18px 20px;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 180ms ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.popup.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+.popup .icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+}
+.popup.success .icon {
+  background: #28a745;
+}
+.popup.error .icon {
+  background: #dc3545;
+}
+.popup.info .icon {
+  background: #ff6f61;
+}
+.popup .text {
+  flex: 1;
+  font-size: 15px;
+}
+.popup .close-x {
+  margin-left: 12px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #666;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .container {
+    flex-direction: column;
+    width: 95%;
+    height: auto;
+  }
+  .illustration {
+    padding: 20px;
+  }
+  .form-container {
+    padding: 30px 20px;
+  }
+  .illustration img {
+    max-width: 250px;
+  }
+}
+.social-login {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+.social-login button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-weight: 500;
+}
+.social-login button i {
+  font-size: 18px;
+}
+.social-login button#googleLogin {
+  background: #db4437;
+  color: #fff;
+}
+.social-login button#facebookLogin {
+  background: #4267b2;
+  color: #fff;
+}
+.social-login button:hover {
+  opacity: 0.9;
+}

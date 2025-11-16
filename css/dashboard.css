@@ -1,0 +1,416 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body,
+html {
+  scroll-behavior: smooth;
+  background: linear-gradient(180deg, #f7f9fc 0%, #fff 100%);
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== HERO ===== */
+.hero-section {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+.hero-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.hero-panel h1 {
+  font-size: 2rem;
+  color: #1f1f1f;
+}
+.team-avatars {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.team-avatars img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+.invite-btn {
+  background: #ff6767;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* ===== DASHBOARD GRID ===== */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-gap: 1.5rem;
+}
+.card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  padding: 1.5rem;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.section-header h2 {
+  font-size: 1.2rem;
+  color: #333;
+}
+.add-task {
+  background: #ff6767;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* ===== TASK CARD ===== */
+.task-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #f7f9fc;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+.task-card .task-info {
+  flex: 1;
+  padding-right: 1rem;
+}
+.task-card .task-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.task-info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #222;
+}
+.task-info p {
+  font-size: 0.9rem;
+  color: #666;
+}
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: #555;
+}
+.priority-extreme {
+  color: #ff4c4c;
+}
+.priority-moderate {
+  color: #ffa500;
+}
+.priority-low {
+  color: #2ecc71;
+}
+.status-not-started {
+  color: #ff6767;
+}
+.status-progress {
+  color: #3abeff;
+}
+.status-completed {
+  color: #2ecc71;
+}
+
+/* ===== STATUS CIRCLES ===== */
+.status-wrapper-new {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+}
+.status-box {
+  width: 30%;
+  background: white;
+  border-radius: 14px;
+  padding: 20px 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+.status-box svg {
+  width: 90px;
+  height: 90px;
+}
+.circle {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  margin: auto;
+}
+circle {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+circle:first-child {
+  stroke: #eee;
+}
+#circleCompleted,
+#circleProgress,
+#circleNotStarted {
+  stroke-dasharray: 251;
+  stroke-dashoffset: 251;
+  transition: 0.4s ease;
+}
+.percent-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 600;
+  font-size: 18px;
+}
+.label {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ===== COMPLETED SECTION ===== */
+.completed-section {
+  grid-column: span 2;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.modal-inner {
+  background: #ffffff;
+  width: 900px;
+  border-radius: 10px;
+  padding: 35px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid #e3e3e3;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-header h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #222;
+}
+#closeModal {
+  font-size: 14px;
+  font-weight: 500;
+  color: #000;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* ===== FORM ELEMENTS ===== */
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  font-size: 14px;
+  color: #000;
+  font-weight: 500;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d6d6d6;
+  border-radius: 6px;
+  margin-top: 5px;
+  font-size: 14px;
+}
+.status-select {
+  margin-top: 5px;
+}
+textarea {
+  min-height: 130px;
+  resize: none;
+}
+
+/* ===== PRIORITY SECTION ===== */
+.priority-options {
+  display: flex;
+  gap: 25px;
+  margin-top: 8px;
+}
+.priority-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.extreme-dot,
+.moderate-dot,
+.low-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.extreme-dot {
+  background: red;
+}
+.moderate-dot {
+  background: #00c4ff;
+}
+.low-dot {
+  background: #17c964;
+}
+
+/* ===== UPLOAD & DESCRIPTION SECTION ===== */
+.upload-section {
+  display: flex;
+  justify-content: space-between;
+  margin: 25px 0 30px 0;
+}
+.description-box {
+  width: 60%;
+}
+.upload-box {
+  width: 35%;
+  border: 2px dashed #ff6b2c; /* removed duplicate border */
+  border-radius: 10px;
+  padding: 18px;
+}
+.upload-inner {
+  text-align: center;
+}
+.upload-icon {
+  width: 48px;
+  opacity: 0.5;
+}
+.drag-title {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #777;
+}
+.or-text {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #444;
+}
+.upload-label {
+  display: inline-block;
+  background: none;
+  padding: 6px 14px;
+  border: 1px solid #000;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#modal-upload {
+  display: none;
+}
+
+/* ===== DONE BUTTON ===== */
+.done-btn {
+  background: #ff6b2c;
+  color: white;
+  padding: 12px 20px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: none;
+  width: 120px;
+  cursor: pointer;
+}
+.done-btn:hover {
+  background: #ea4a0c;
+}
+
+/* ===== INVITE BUTTONS ===== */
+.invite-buttons button {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+.invite-buttons button:hover {
+  background-color: #0056b3;
+}
+#invite-link {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+#whatsapp {
+  background-color: #25d366;
+}
+#facebook {
+  background-color: #3b5998;
+}
+#instagram {
+  background-color: #e4405f;
+}
+#gmail {
+  background-color: #db4437;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .completed-section {
+    grid-column: span 1;
+  }
+  .status-wrapper-new {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .status-box {
+    width: 100%;
+  }
+  .task-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .task-card .task-img {
+    width: 120px;
+    height: 120px;
+  }
+  .task-info {
+    padding-right: 0;
+  }
+  .modal-inner {
+    width: 95%;
+  }
+}
